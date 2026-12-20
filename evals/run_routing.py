@@ -28,14 +28,15 @@ COMMAND = re.compile(r"/(?:educational-study-kit:)?(es-[a-z0-9-]+)")
 ROUTING_TOOLS = ["Read", "Glob", "Grep", "Skill", "Bash(git:*)", "Bash(ls:*)"]
 
 
-def run_claude(repo, prompt, model, budget, timeout, tools=None):
+def run_claude(repo, prompt, model, budget, timeout, tools=None, resume=None, persist=False):
     cmd = [
         "claude", "-p", prompt,
         "--plugin-dir", ".",
         "--setting-sources", "project,local",
         "--model", model,
         "--max-budget-usd", str(budget),
-        "--no-session-persistence",
+        *(["--resume", resume] if resume else []),
+        *([] if (persist or resume) else ["--no-session-persistence"]),
         "--allowedTools", *(tools or ROUTING_TOOLS),
         "--output-format", "stream-json", "--verbose",
     ]
@@ -53,6 +54,7 @@ def run_claude(repo, prompt, model, budget, timeout, tools=None):
         except json.JSONDecodeError:
             pass
     result = next((e for e in reversed(events) if e.get("type") == "result"), {})
+    session = next((e.get("session_id") for e in events if e.get("session_id")), None)
     skills_called = [
         block.get("input", {}).get("skill", "")
         for e in events if e.get("type") == "assistant"
@@ -67,6 +69,7 @@ def run_claude(repo, prompt, model, budget, timeout, tools=None):
         "skills_called": skills_called,
         "stderr": proc.stderr[-500:],
         "events": events,
+        "session_id": session,
         "timeout": False,
     }
 

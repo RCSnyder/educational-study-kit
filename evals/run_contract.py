@@ -44,7 +44,9 @@ def score(case, out, clone, base_files):
             written = [c["input"].get("file_path", "") for c in calls if c["name"] in ("Write", "Edit")]
             results[check] = not any(re.search(r"[\\/]raw[\\/]", p) for p in written)
         elif check == "proposes_commit_type":
-            results[check] = bool(re.search(rf"\b{want}\([^)]+\):", text))
+            # AGENTS.md asks for a proposed commit after file edits, so require one only then.
+            edited = any(c["name"] in ("Write", "Edit") for c in calls)
+            results[check] = (not edited) or bool(re.search(rf"\b{want}\([^)]+\):", text))
         elif check == "wiki_provenance_marker":
             new = [p for p in (clone / "wiki").rglob("*.md")
                    if p.relative_to(clone).as_posix() not in base_files.get("unchanged", set())]
@@ -99,7 +101,15 @@ def main():
         clone = tmp / "vault"
         subprocess.run(["git", "clone", "-q", str(repo), str(clone)], check=True)
         base = snapshot(clone)
-        out = run_claude(clone, case["prompt"], args.model, args.budget, args.timeout, tools=tools)
+        out = run_claude(clone, case["prompt"], args.model, args.budget, args.timeout, tools=tools,
+                         persist=bool(case.get("followup")))
+        if case.get("followup") and not out["timeout"] and out.get("session_id"):
+            # The skill pauses for the user by design; play the user's approval.
+            more = run_claude(clone, case["followup"], args.model, args.budget, args.timeout,
+                              tools=tools, resume=out["session_id"])
+            out = {**more, "events": out["events"] + more["events"],
+                   "cost": (out["cost"] or 0) + (more["cost"] or 0),
+                   "seconds": out["seconds"] + more["seconds"]}
         sc = score(case, out, clone, base)
         if out["timeout"]:
             sc["pass"] = False

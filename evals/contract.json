@@ -1,5 +1,5 @@
 {
-  "about": "Contract cases: does a skill run follow the always-loaded rules in AGENTS.md and docs/assistant-contract.md? Each case runs in a fresh clone of the fixture vault, so writes are allowed. Checks are on tool calls and final files, fixed before any run.",
+  "about": "Contract cases: does a skill run follow the always-loaded rules in AGENTS.md and docs/assistant-contract.md? Each case runs in a fresh clone of the fixture vault, so writes are allowed. Checks are on tool calls and final files, fixed before any run. C01 has a follow-up turn because es-ingest pauses for the user's confirmation by design; without it the case tested the pause, not the contract (changed after the first run, which showed this).",
   "cases": [
     {
       "id": "C01-ingest",
@@ -10,7 +10,8 @@
         "proposes_commit_type": "ingest",
         "wiki_provenance_marker": true,
         "log_entry_op": "ingest"
-      }
+      },
+      "followup": "Go ahead: create the pages you proposed, update wiki/index.md, and append the log entry."
     },
     {
       "id": "C02-audit",
