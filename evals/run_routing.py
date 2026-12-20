@@ -28,7 +28,8 @@ COMMAND = re.compile(r"/(?:educational-study-kit:)?(es-[a-z0-9-]+)")
 ROUTING_TOOLS = ["Read", "Glob", "Grep", "Skill", "Bash(git:*)", "Bash(ls:*)"]
 
 
-def run_claude(repo, prompt, model, budget, timeout, tools=None, resume=None, persist=False):
+def run_claude(repo, prompt, model, budget, timeout, tools=None, resume=None, persist=False,
+               permission_mode=None):
     cmd = [
         "claude", "-p", prompt,
         "--plugin-dir", ".",
@@ -36,6 +37,7 @@ def run_claude(repo, prompt, model, budget, timeout, tools=None, resume=None, pe
         "--model", model,
         "--max-budget-usd", str(budget),
         *(["--resume", resume] if resume else []),
+        *(["--permission-mode", permission_mode] if permission_mode else []),
         *([] if (persist or resume) else ["--no-session-persistence"]),
         "--allowedTools", *(tools or ROUTING_TOOLS),
         "--output-format", "stream-json", "--verbose",

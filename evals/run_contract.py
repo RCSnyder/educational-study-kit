@@ -102,11 +102,11 @@ def main():
         subprocess.run(["git", "clone", "-q", str(repo), str(clone)], check=True)
         base = snapshot(clone)
         out = run_claude(clone, case["prompt"], args.model, args.budget, args.timeout, tools=tools,
-                         persist=bool(case.get("followup")))
+                         persist=bool(case.get("followup")), permission_mode="acceptEdits")
         if case.get("followup") and not out["timeout"] and out.get("session_id"):
             # The skill pauses for the user by design; play the user's approval.
             more = run_claude(clone, case["followup"], args.model, args.budget, args.timeout,
-                              tools=tools, resume=out["session_id"])
+                              tools=tools, resume=out["session_id"], permission_mode="acceptEdits")
             out = {**more, "events": out["events"] + more["events"],
                    "cost": (out["cost"] or 0) + (more["cost"] or 0),
                    "seconds": out["seconds"] + more["seconds"]}
