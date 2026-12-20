@@ -47,12 +47,12 @@ This repo is also a three-layer compounding-knowledge substrate (per `docs/wiki-
 This repo has no runtime, no DB, and no separate state store. **Git is the state machine.** Every meaningful change is a commit; every commit is a row in the audit log. The agent's job is to keep markdown and git in lockstep.
 
 1. **Read before acting.** Before answering a question about prior state, run `git log --oneline -20`, then `git log --oneline -- <path>` for any path you intend to edit. Then read `wiki/index.md` and the relevant section of `wiki/log.md`. Only then proceed.
-2. **One command, one commit (proposed).** After applying file edits from a `/es-*` command, propose a conventional commit (type, scope, summary, optional body). Do not run `git commit` unless the user explicitly asks. The user stages and commits.
+2. **One command, one commit (proposed).** After applying file edits from a `/es-*` command, propose a conventional commit: `<type>(<scope>): <summary>`, then a body saying what command ran, what changed, and what evidence supports it. The body is required for `audit`, `falsify`, `contradiction`, `tribal`, `decision`, and `revert`. Do not run `git commit` unless the user explicitly asks. The user stages and commits.
 3. **`wiki/log.md` mirrors git.** When you append a `wiki/log.md` entry, the corresponding commit message must use the same `<type>(<subject>): <summary>` form. If the two disagree later, **git wins**; reconcile `wiki/log.md` to match and commit `chore(reconcile): ...`.
 4. **History is append-only.** Never propose `git reset --hard`, `git push --force`, `git rebase`, `git commit --amend` on shared history, or any destructive rewrite. To undo, use `git revert`. Failed experiments stay in the log so the next session does not repeat them.
 5. **Promotions and demotions are commits.** Flipping `status: draft → grounded` requires a commit with body containing the falsify and audit evidence. Demotions require a commit with body containing the reason. No silent status changes.
 6. **Branches are study lines.** Speculative deep dives go on `explore/<topic>` branches. `main` is the audited spine. Merge only after `/es-audit` passes.
-7. **Context recovery on resume.** When a session resumes (e.g. `/es-continue`), the first action is `git log --oneline -20`, then `wiki/log.md` tail, then `wiki/index.md`. State your understanding of where the previous session ended before proposing the next action.
+7. **Context recovery on resume.** When a session resumes (`/es-continue`, `/es-next`, or "where were we?"), the first action is `git log --oneline -20`, then `wiki/log.md` tail, then `wiki/index.md`. State your understanding of where the previous session ended before proposing the next action.
 
 The full conventional-commit type table lives in `README.md` under "Commit message convention." Use those types verbatim.
 
