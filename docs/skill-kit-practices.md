@@ -49,8 +49,7 @@ Why this repo is laid out the way it is, what the evidence says, and what is sti
 2. **Descriptions.** 72 descriptions are imperative command summaries with no `Use when`. They are out of the model's context today, so this matters only if a skill becomes model-invocable.
 3. **Duplicated "Operating contract".** Every skill repeats the same block. No source tests duplicated blocks. The shadowing study found per-skill context overhead indistinguishable from zero, so this is a maintenance cost rather than a measured accuracy cost. Moving it changes what each skill loads, so test first.
 4. **`AGENTS.md` length.** About 100 lines, plus the contract. The AGENTS.md study argues for cutting overviews the agent can discover by reading the repo, such as the folder map. Untested here.
-5. **`tools/check-manifest.sh`** checks a `product_aliases` field that `manifest.json` has never had, so it fails on `main` too.
-6. **VS Code settings.** `chat.useAgentsMdFile` and `chat.useClaudeMdFile` affect only the deprecated Local harness ([custom instructions reference](https://code.visualstudio.com/docs/agents/reference/custom-instructions-reference)).
+5. **VS Code settings.** `chat.useAgentsMdFile` and `chat.useClaudeMdFile` affect only the deprecated Local harness ([custom instructions reference](https://code.visualstudio.com/docs/agents/reference/custom-instructions-reference)).
 
 ## Cases to run before merging
 
