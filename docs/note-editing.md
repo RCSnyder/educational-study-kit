@@ -13,7 +13,7 @@ When editing academic notes and wiki pages:
 When editing under `wiki/**`:
 
 - Never edit `raw/`. It is immutable.
-- Use the frontmatter, wikilink, and provenance conventions from [templates/wiki-page.md](../../templates/wiki-page.md).
+- Use the frontmatter, wikilink, and provenance conventions from [templates/wiki-page.md](../templates/wiki-page.md).
 - Patch grounded pages surgically; do not regenerate. Wholesale rewrites require an `/es-update-atlas` pass and a `wiki/log.md` entry.
 - Update `wiki/index.md` whenever a page is created, renamed, promoted, or demoted.
 - Append to `wiki/log.md` (never edit history) using the format `## [YYYY-MM-DD] <op> | <subject>`.

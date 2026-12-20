@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 ## Operating contract
 
-Read [`verify/README.md`](../../es-verify/README.md) **first**. It is the spec for IP, frontmatter, supported methods, promotion gate, staleness, and commit conventions. This command is the actuator; the spec is in `verify/README.md`.
+Read [`verify/README.md`](../../verify/README.md) **first**. It is the spec for IP, frontmatter, supported methods, promotion gate, staleness, and commit conventions. This command is the actuator; the spec is in `verify/README.md`.
 
 `/es-verify` does not invent verification. It runs an artifact that **already exists** under `verify/<slug>.*` and reports honestly. If no artifact exists, it refuses and tells the user what to write.
 

@@ -24,7 +24,7 @@ Read across the requested scope (default: `wiki/`) and produce a report at `wiki
 7. **Disconnected provenance** — pages whose `suggested-by:` chain does not reach a seed source.
 8. **Unresolved CRITICAL** — markers from prior `/es-audit` passes that have not been addressed.
 9. **Status drift** — `status: draft` pages older than the rigor profile's freshness window.
-10. **IP rule on problems** — see [`verify/README.md`](../../es-verify/README.md). Flag as **CRITICAL** any `problems/*.md` with:
+10. **IP rule on problems** — see [`verify/README.md`](../../verify/README.md). Flag as **CRITICAL** any `problems/*.md` with:
     - `source:` set **and** `verbatim: true` **and** empty `license-note:` (copyright risk),
     - `source:` set **and** empty `own-paraphrase:` (no fair-use commentary),
     - `well-posed: failed` whose dependents are `status: grounded`.

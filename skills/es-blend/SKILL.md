@@ -123,7 +123,7 @@ If coherence or usefulness fails, **report the failure and stop**. A blend that 
 **Status:** speculative — requires `/es-falsify` and `/es-audit` before any promotion to grounded.
 ```
 
-Use [`templates/concept-card.md`](../../templates/concept-card.md) if it exists, otherwise inline the structure above.
+Use `templates/concept-card.md` if it exists, otherwise inline the structure above.
 
 ## Step 5 — Write the hypothesis file
 

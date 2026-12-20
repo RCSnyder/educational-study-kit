@@ -67,7 +67,7 @@ Rewrite the plan/map/claim with uncertainty labels and source requirements.
 
 ## Verification gate (math, theory, formal-systems pages)
 
-If the audited page has `formalizable: true` (theorems, proofs, problem solutions, algorithm-correctness claims), apply the **promotion gate** from [`verify/README.md`](../../es-verify/README.md):
+If the audited page has `formalizable: true` (theorems, proofs, problem solutions, algorithm-correctness claims), apply the **promotion gate** from [`verify/README.md`](../../verify/README.md):
 
 - **Refuse** to approve `status: draft → grounded` unless one of:
   1. `verification.method` ∈ {`lean`, `tlaplus`, `python-test`, `python-numeric`, `sympy`} **and** `verification.last-result: pass` **and** `last-run` is within 90 days **and** newer than the artifact mtime; or
