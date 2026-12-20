@@ -1,0 +1,6 @@
+{
+  "extraKnownMarketplaces": {
+    "educational-study-kit": { "source": { "source": "directory", "path": "." } }
+  },
+  "enabledPlugins": { "educational-study-kit@educational-study-kit": true }
+}

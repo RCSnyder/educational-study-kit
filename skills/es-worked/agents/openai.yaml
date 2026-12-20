@@ -1,0 +1,6 @@
+# Codex: keep this skill explicit-only, matching disable-model-invocation in SKILL.md.
+policy:
+  allow_implicit_invocation: false
+interface:
+  display_name: "es-worked"
+  short_description: "Generate a Sweller-style worked example for a concept, with annotated steps and faded variants"

@@ -1,8 +1,8 @@
 # Agent Notes
 
-This repository is a VS Code / GitHub Copilot prompt pack for academic navigation.
+This repository is a model-agnostic skill kit for academic navigation, Claude Code first. Each `/es-*` command is an Agent Skill in `skills/<name>/SKILL.md`; Claude Code, Codex, VS Code, and Copilot CLI load them from the plugin manifests. Read `docs/assistant-contract.md` at the start of each session: it holds the repo-wide behavior rules. Before editing files in `notes/`, `maps/`, `papers/`, `problems/`, or `wiki/`, read `docs/note-editing.md`.
 
-Product name: Educational Study GHCP Harness (ES)
+Product name: Educational Study Kit (ES)
 Product command prefix: `/es-*`
 Concierge command: `/es-buddy`
 
@@ -21,7 +21,7 @@ Do not optimize for impressive summaries. Optimize for demonstrated competence.
 
 ## Three faces: Atlas, Dojo, Forge
 
-Educational Study GHCP Harness operates as one substrate with three diagnostic faces (full design in `docs/three-faces.md`):
+Educational Study Kit operates as one substrate with three diagnostic faces (full design in `docs/three-faces.md`):
 
 - **Atlas** — _map_. Mode: wander. Orientation work. Light commits, no branches required. Commands: `/es-domain`, `/es-atlas`, `/es-substrate`, `/es-frontier-cones`, `/es-anti-rabbithole`, `/es-goodenough`, `/es-prereqs`.
 - **Dojo** — _train_. Mode: study. Competence work. Real commits with provenance; gap ledger (`notes/gap-ledger.md`) tracks weaknesses across sessions; audits gate promotion to `grounded`. Commands: `/es-problem`, `/es-solve`, `/es-drill`, `/es-worked`, `/es-transfer`, `/es-iwrong`, `/es-explain-back`, `/es-calibrate`, `/es-reach`. The Gowers loop is `/es-reach`: it reads the gap ledger and proposes the smallest drill + hardest reachable problem.
@@ -47,14 +47,14 @@ This repo is also a three-layer compounding-knowledge substrate (per `docs/wiki-
 This repo has no runtime, no DB, and no separate state store. **Git is the state machine.** Every meaningful change is a commit; every commit is a row in the audit log. The agent's job is to keep markdown and git in lockstep.
 
 1. **Read before acting.** Before answering a question about prior state, run `git log --oneline -20`, then `git log --oneline -- <path>` for any path you intend to edit. Then read `wiki/index.md` and the relevant section of `wiki/log.md`. Only then proceed.
-2. **One command, one commit (proposed).** After applying file edits from a `/es-*` command, propose a conventional commit (type, scope, summary, optional body). Do not run `git commit` unless the user explicitly asks. The user stages and commits.
+2. **One command, one commit (proposed).** After applying file edits from a `/es-*` command, propose a conventional commit: `<type>(<scope>): <summary>`, then a body saying what command ran, what changed, and what evidence supports it. The body is required for `audit`, `falsify`, `contradiction`, `tribal`, `decision`, and `revert`. Do not run `git commit` unless the user explicitly asks. The user stages and commits.
 3. **`wiki/log.md` mirrors git.** When you append a `wiki/log.md` entry, the corresponding commit message must use the same `<type>(<subject>): <summary>` form. If the two disagree later, **git wins**; reconcile `wiki/log.md` to match and commit `chore(reconcile): ...`.
 4. **History is append-only.** Never propose `git reset --hard`, `git push --force`, `git rebase`, `git commit --amend` on shared history, or any destructive rewrite. To undo, use `git revert`. Failed experiments stay in the log so the next session does not repeat them.
 5. **Promotions and demotions are commits.** Flipping `status: draft → grounded` requires a commit with body containing the falsify and audit evidence. Demotions require a commit with body containing the reason. No silent status changes.
 6. **Branches are study lines.** Speculative deep dives go on `explore/<topic>` branches. `main` is the audited spine. Merge only after `/es-audit` passes.
-7. **Context recovery on resume.** When a session resumes (e.g. `/es-continue`), the first action is `git log --oneline -20`, then `wiki/log.md` tail, then `wiki/index.md`. State your understanding of where the previous session ended before proposing the next action.
+7. **Context recovery on resume.** When a session resumes (`/es-continue`, `/es-next`, or "where were we?"), the first action is `git log --oneline -20`, then `wiki/log.md` tail, then `wiki/index.md`. State your understanding of where the previous session ended before proposing the next action.
 
-The full conventional-commit type table lives in `README.md` under "Commit message convention." Use those types verbatim.
+The full conventional-commit type table lives in `docs/guide.md` under "Commit message convention." Use those types verbatim.
 
 ## Load-bearing rules
 
@@ -74,7 +74,7 @@ Wiki pages use `[[wikilinks]]`, YAML frontmatter (Dataview-queryable), and `^[ra
 
 ## Scholarly extensions
 
-Atop the substrate, Educational Study GHCP Harness carries layers for serious academic work. Index: `docs/scholarly-extensions.md`.
+Atop the substrate, Educational Study Kit carries layers for serious academic work. Index: `docs/scholarly-extensions.md`.
 
 - **Bibliography:** `wiki/bib/<key>.md` (BibTeX/CSL-JSON). Commands: `/es-cite`, `/es-export`. Template: `templates/citation.md`.
 - **Canonical query:** `notes/<slug>-query.md`. Pinned by `/es-goal` and re-read every step.

@@ -1,0 +1,6 @@
+# Codex: keep this skill explicit-only, matching disable-model-invocation in SKILL.md.
+policy:
+  allow_implicit_invocation: false
+interface:
+  display_name: "es-transfer"
+  short_description: "Construct a transfer problem \u2014 same concept, different subfield or surface form"

@@ -1,4 +1,4 @@
-# Educational Study GHCP Harness Philosophy
+# Educational Study Kit Philosophy
 
 ## A source-grounded, adversarial, problem-centered atlas engine for real learning
 
@@ -1060,14 +1060,14 @@ Map → Ground → Core → Practice → Audit → Advance
 
 ---
 
-## 26. Product Philosophy: Educational Study GHCP Harness
+## 26. Product Philosophy: Educational Study Kit
 
 As a product, the system should feel like a disciplined academic copilot.
 
 Possible product identity:
 
 ```text
-ES = Educational Study GHCP Harness
+ES = Educational Study Kit
 ES Buddy = the concierge that helps choose the next command
 ```
 
@@ -1103,17 +1103,17 @@ The product should be file-based and reviewable, especially in VS Code.
 
 ---
 
-## 27. VS Code / Copilot Philosophy
+## 27. Agent Skills Philosophy
 
-VS Code/Copilot can serve as the interface because prompt files and custom instructions can create reusable workflows.
+Any coding agent that loads Agent Skills can serve as the interface, because skills and repository instructions create reusable workflows. Claude Code is the primary client; Codex, VS Code, and Copilot CLI load the same files.
 
 The workspace should include:
 
 ```text
-.github/
-  copilot-instructions.md
-  prompts/
-    *.prompt.md
+AGENTS.md            rules every client loads
+CLAUDE.md            imports AGENTS.md for Claude Code
+skills/
+  <name>/SKILL.md    one workflow per slash command
 
 docs/
   command-catalog.md
@@ -1130,7 +1130,7 @@ templates/
 
 The repository becomes a learning cockpit.
 
-The prompts are not isolated tricks. They encode the philosophy:
+The skills are not isolated tricks. They encode the philosophy:
 
 ```text
 source discipline

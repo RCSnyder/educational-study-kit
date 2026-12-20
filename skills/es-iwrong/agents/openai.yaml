@@ -1,0 +1,6 @@
+# Codex: keep this skill explicit-only, matching disable-model-invocation in SKILL.md.
+policy:
+  allow_implicit_invocation: false
+interface:
+  display_name: "es-iwrong"
+  short_description: "Add a doubt entry to notes/i-could-be-wrong.md \u2014 the most likely way current understanding is wrong"

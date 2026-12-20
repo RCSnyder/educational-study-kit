@@ -2,7 +2,7 @@
 
 ## Frontmatter
 
-Required on every `problems/*.md`. Spec: [`verify/README.md`](../es-verify/README.md).
+Required on every `problems/*.md`. Spec: [`verify/README.md`](../verify/README.md).
 
 ```yaml
 ---

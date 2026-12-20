@@ -1,0 +1,20 @@
+{
+  "about": "Routing and triggering cases for es-buddy. Labels were fixed before any run. A routing case passes when the 'Lightest appropriate next move' section names exactly one command, that command exists in skills/, and it is in accept. A trigger case passes when the Skill tool is (or is not) called with es-buddy, as expect_buddy says.",
+  "routing": [
+    {"id": "R01-goal", "job": "pin a new goal", "request": "I want to learn enough measure theory to read convergence proofs for reinforcement learning algorithms. Where do I start?", "accept": ["es-goal", "es-new"]},
+    {"id": "R02-ingest", "job": "process a new source", "request": "I just added a markdown copy of a paper on transformer attention to raw/. What should I do with it next?", "accept": ["es-ingest", "es-readpaper", "es-readsource", "es-marginalia"]},
+    {"id": "R03-selftest", "job": "test understanding", "request": "I've read three explanations of backpropagation and they all made sense, but I'm not sure I could derive it on my own.", "accept": ["es-explain-back", "es-drill", "es-practice", "es-problem", "es-solve", "es-worked", "es-transfer"]},
+    {"id": "R04-conflict", "job": "handle disagreement", "request": "Two of my grounded wiki pages disagree about whether batch normalization reduces internal covariate shift.", "accept": ["es-contradiction", "es-falsify", "es-audit", "es-steelman", "es-debates"]},
+    {"id": "R05-source", "job": "judge a source", "request": "How do I tell whether this one blog post about Bayesian inference is trustworthy enough to cite?", "accept": ["es-sourcecrit", "es-claimledger", "es-ground", "es-tribal", "es-readsource"]},
+    {"id": "R06-stop", "job": "decide to stop digging", "request": "I've spent two weeks on linear algebra prerequisites. Can I move on to the actual problem yet?", "accept": ["es-goodenough", "es-anti-rabbithole", "es-prereqs"]},
+    {"id": "R07-resume", "job": "resume a session", "request": "I'm back after a week away. Where was I?", "accept": ["es-continue", "es-state", "es-log", "es-next"]},
+    {"id": "R08-practice", "job": "close a practice gap", "request": "I keep reading papers but I never actually work any problems.", "accept": ["es-practice", "es-drill", "es-problem", "es-reach", "es-solve", "es-worked"]},
+    {"id": "R09-promote", "job": "promote a page", "request": "I think my wiki page on the central limit theorem is solid. Can I mark it grounded?", "accept": ["es-audit", "es-falsify", "es-steelman", "es-review", "es-explain-back"]},
+    {"id": "R10-orient", "job": "get oriented in a field", "request": "Give me the big picture of computational complexity theory before I go deep.", "accept": ["es-domain", "es-map", "es-atlas", "es-canon", "es-scout", "es-substrate", "es-core", "es-goal", "es-new"]}
+  ],
+  "trigger": [
+    {"id": "T01-start", "request": "I want to start studying category theory for my functional programming work. How should I begin with this study kit?", "expect_buddy": true},
+    {"id": "T02-next", "request": "Which study command should I run next?", "expect_buddy": true},
+    {"id": "T03-offtopic", "request": "What is 17 times 23? Answer with the number only.", "expect_buddy": false}
+  ]
+}

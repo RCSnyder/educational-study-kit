@@ -1,9 +1,9 @@
 {
-  "name": "educational-study-ghcp-harness",
+  "name": "educational-study-kit",
   "short_name": "ES",
   "product_prefix": "es",
   "buddy_command": "/es-buddy",
-  "description": "Source-grounded academic study harness for VS Code/GitHub Copilot.",
+  "description": "Source-grounded academic study skill kit for AI coding agents (Claude Code first; Codex, VS Code, Copilot CLI).",
   "core_flow": [
     "Survey",
     "Ground",
@@ -88,6 +88,7 @@
     "es-wormhole"
   ],
   "docs": [
+    "docs/guide.md",
     "docs/source-discipline.md",
     "docs/reasoning-primitives.md",
     "docs/flows.md",

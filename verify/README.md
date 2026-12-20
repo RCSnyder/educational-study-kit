@@ -171,4 +171,4 @@ Tool installation is the user's responsibility. The vault does not bundle Lean, 
 - `verify(<slug>): lean fail` — body shows error excerpt; status reverts to `draft` if previously `grounded`.
 - `verify(<slug>): manual attest — <one-line reason>` — body is required.
 
-`verify` joins the conventional-commit type table in `README.md` and `AGENTS.md`. (Patch deferred to a follow-up if not already present.)
+`verify` joins the conventional-commit type table in `docs/guide.md` and `AGENTS.md`. (Patch deferred to a follow-up if not already present.)
