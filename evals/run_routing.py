@@ -25,7 +25,10 @@ NEXT_MOVE = re.compile(r"#+\s*Lightest appropriate next move\s*\n(.*?)(?=\n#+\s|
 COMMAND = re.compile(r"/(?:educational-study-kit:)?(es-[a-z0-9-]+)")
 
 
-def run_claude(repo, prompt, model, budget, timeout):
+ROUTING_TOOLS = ["Read", "Glob", "Grep", "Skill", "Bash(git:*)", "Bash(ls:*)"]
+
+
+def run_claude(repo, prompt, model, budget, timeout, tools=None):
     cmd = [
         "claude", "-p", prompt,
         "--plugin-dir", ".",
@@ -33,7 +36,7 @@ def run_claude(repo, prompt, model, budget, timeout):
         "--model", model,
         "--max-budget-usd", str(budget),
         "--no-session-persistence",
-        "--allowedTools", "Read", "Glob", "Grep", "Skill", "Bash(git:*)", "Bash(ls:*)",
+        "--allowedTools", *(tools or ROUTING_TOOLS),
         "--output-format", "stream-json", "--verbose",
     ]
     started = time.time()

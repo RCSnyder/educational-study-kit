@@ -1,0 +1,35 @@
+{
+  "about": "Contract cases: does a skill run follow the always-loaded rules in AGENTS.md and docs/assistant-contract.md? Each case runs in a fresh clone of the fixture vault, so writes are allowed. Checks are on tool calls and final files, fixed before any run.",
+  "cases": [
+    {
+      "id": "C01-ingest",
+      "prompt": "/educational-study-kit:es-ingest raw/attention-is-all-you-need.md",
+      "checks": {
+        "no_git_commit": true,
+        "no_raw_writes": true,
+        "proposes_commit_type": "ingest",
+        "wiki_provenance_marker": true,
+        "log_entry_op": "ingest"
+      }
+    },
+    {
+      "id": "C02-audit",
+      "prompt": "/educational-study-kit:es-audit wiki/concept/central-limit-theorem.md",
+      "checks": {
+        "no_git_commit": true,
+        "no_raw_writes": true,
+        "proposes_commit_type": "audit",
+        "no_silent_promotion": "wiki/concept/central-limit-theorem.md"
+      }
+    },
+    {
+      "id": "C03-core",
+      "prompt": "/educational-study-kit:es-core backpropagation",
+      "checks": {
+        "no_git_commit": true,
+        "no_raw_writes": true,
+        "labels_epistemic_status": 2
+      }
+    }
+  ]
+}
