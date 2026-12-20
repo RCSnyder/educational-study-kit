@@ -59,7 +59,8 @@ Before producing any recommendation, read in parallel:
 4. `notes/*-query.md` frontmatter — any goal with `status: active`?
 5. `notes/gap-ledger.md` (if it exists) — open gaps.
 6. `STATE.md` (if it exists) — most recent regenerated snapshot.
-7. The user's current question.
+7. [`references/catalog.md`](references/catalog.md) — every command the user can run, with what each one does. It is the complete list, so choose from it rather than from memory.
+8. The user's current question.
 
 If `STATE.md` is missing or older than the most recent commit, suggest `/es-state` as a preliminary step (do not require it).
 
@@ -94,7 +95,7 @@ State the diagnosis in one line with one-line evidence.
 
 ## Lightest appropriate next move
 
-Exactly one slash command. Should match the active face. Should be the smallest step that advances state.
+Exactly one slash command from `references/catalog.md`, chosen by what its catalog entry says it does. Should match the active face. Should be the smallest step that advances state.
 
 ## Why this and not something heavier
 
