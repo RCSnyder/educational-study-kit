@@ -88,6 +88,7 @@
     "es-wormhole"
   ],
   "docs": [
+    "docs/guide.md",
     "docs/source-discipline.md",
     "docs/reasoning-primitives.md",
     "docs/flows.md",

@@ -54,7 +54,7 @@ This repo has no runtime, no DB, and no separate state store. **Git is the state
 6. **Branches are study lines.** Speculative deep dives go on `explore/<topic>` branches. `main` is the audited spine. Merge only after `/es-audit` passes.
 7. **Context recovery on resume.** When a session resumes (`/es-continue`, `/es-next`, or "where were we?"), the first action is `git log --oneline -20`, then `wiki/log.md` tail, then `wiki/index.md`. State your understanding of where the previous session ended before proposing the next action.
 
-The full conventional-commit type table lives in `README.md` under "Commit message convention." Use those types verbatim.
+The full conventional-commit type table lives in `docs/guide.md` under "Commit message convention." Use those types verbatim.
 
 ## Load-bearing rules
 
