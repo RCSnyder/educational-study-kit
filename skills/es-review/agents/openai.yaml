@@ -1,0 +1,6 @@
+# Codex: keep this skill explicit-only, matching disable-model-invocation in SKILL.md.
+policy:
+  allow_implicit_invocation: false
+interface:
+  display_name: "es-review"
+  short_description: "Review an artifact for source grounding, reasoning quality, and practical competence"

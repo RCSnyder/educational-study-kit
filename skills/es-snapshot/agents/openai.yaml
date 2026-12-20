@@ -1,0 +1,6 @@
+# Codex: keep this skill explicit-only, matching disable-model-invocation in SKILL.md.
+policy:
+  allow_implicit_invocation: false
+interface:
+  display_name: "es-snapshot"
+  short_description: "Tag the current HEAD as a citable position and write a one-paragraph summary file. The minimum publish primitive \u2014 turns a vault into a referenceable artifact."

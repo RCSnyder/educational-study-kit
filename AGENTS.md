@@ -1,6 +1,6 @@
 # Agent Notes
 
-This repository is a model-agnostic skill kit for academic navigation, Claude Code first. Each `/es-*` command is an Agent Skill in `skills/<name>/SKILL.md`; Claude Code, Codex, VS Code, and Copilot CLI load them from the plugin manifests. Repo-wide behavior rules are in `docs/assistant-contract.md`; rules for editing notes and wiki pages are in `docs/note-editing.md`. Read both before acting.
+This repository is a model-agnostic skill kit for academic navigation, Claude Code first. Each `/es-*` command is an Agent Skill in `skills/<name>/SKILL.md`; Claude Code, Codex, VS Code, and Copilot CLI load them from the plugin manifests. Read `docs/assistant-contract.md` at the start of each session: it holds the repo-wide behavior rules. Before editing files in `notes/`, `maps/`, `papers/`, `problems/`, or `wiki/`, read `docs/note-editing.md`.
 
 Product name: Educational Study Kit (ES)
 Product command prefix: `/es-*`

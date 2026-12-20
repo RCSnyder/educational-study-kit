@@ -1,0 +1,6 @@
+# Codex: keep this skill explicit-only, matching disable-model-invocation in SKILL.md.
+policy:
+  allow_implicit_invocation: false
+interface:
+  display_name: "es-verify"
+  short_description: "Run the formal verification artifact for a problem or proof page (Lean, TLA+, Python, SymPy, or manual attestation). Updates frontmatter and proposes a verify(...) commit."

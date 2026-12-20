@@ -1,11 +1,19 @@
 {
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "educational-study-kit",
-  "displayName": "Educational Study Kit",
   "version": "2.0.0",
   "description": "Problem-first study of any rigorous domain: 73 skills that turn markdown and git into a source-grounded, audited learning loop.",
-  "author": { "name": "R. Cooper Snyder" },
+  "author": {
+    "name": "R. Cooper Snyder"
+  },
   "homepage": "https://github.com/RCSnyder/educational-study-kit",
   "repository": "https://github.com/RCSnyder/educational-study-kit",
   "license": "MIT",
-  "keywords": ["skills", "study", "research", "learning", "provenance"]
+  "keywords": [
+    "skills",
+    "study",
+    "research",
+    "learning",
+    "provenance"
+  ]
 }

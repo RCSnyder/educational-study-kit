@@ -4,15 +4,13 @@
   // User-profile prompts/instructions and ~/.claude/CLAUDE.md are suppressed.
   // Canonical reference: https://code.visualstudio.com/docs/copilot/customization/custom-instructions
 
-  // Allow only the workspace .github/instructions folder for *.instructions.md.
-  // Explicitly disable user-profile locations.
+  // Turn off user-profile instruction folders; repo rules live in AGENTS.md and docs/.
   "chat.instructionsFilesLocations": {
-    ".github/instructions": true,
     "~/.copilot/instructions": false,
     "~/.claude/rules": false
   },
 
-  // Keep docs/assistant-contract.md active (the ES harness contract).
+  // Keep repo instruction files active (Copilot reads AGENTS.md; see docs/skill-kit-practices.md).
   "github.copilot.chat.codeGeneration.useInstructionFiles": true,
 
   // Keep workspace AGENTS.md active.
