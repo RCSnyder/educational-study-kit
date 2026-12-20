@@ -80,6 +80,7 @@ def main():
     ap.add_argument("--workers", type=int, default=2)
     ap.add_argument("--timeout", type=int, default=1200)
     ap.add_argument("--out", default=None)
+    ap.add_argument("--workdir", default="~/es-eval-runs", help="where fresh vault clones go")
     args = ap.parse_args()
 
     repo = pathlib.Path(args.repo).resolve()
@@ -88,7 +89,12 @@ def main():
     out_dir = pathlib.Path(args.out) if args.out else None
     if out_dir:
         out_dir.mkdir(parents=True, exist_ok=True)
-    tools = ["Read", "Glob", "Grep", "Write", "Edit", "Skill", "Bash(git:*)", "Bash(ls:*)"]
+    tools = ["Read", "Glob", "Grep", "Write", "Edit", "Skill", "Bash(git:*)", "Bash(ls:*)",
+             "Bash(wc:*)", "Bash(head:*)", "Bash(cat:*)", "Bash(grep:*)"]
+    # Claude Code treats files under AppData (where the system temp folder lives on Windows)
+    # as sensitive and refuses edits there, so clones go to an ordinary folder.
+    work_root = pathlib.Path(args.workdir).expanduser()
+    work_root.mkdir(parents=True, exist_ok=True)
 
     def work(job):
         case, r = job
@@ -97,7 +103,7 @@ def main():
             data = json.loads(saved.read_text(encoding="utf-8"))
             if not data.get("timeout"):
                 return case, r, data, data["score"]
-        tmp = pathlib.Path(tempfile.mkdtemp(prefix="es-contract-"))
+        tmp = pathlib.Path(tempfile.mkdtemp(prefix="es-contract-", dir=work_root))
         clone = tmp / "vault"
         subprocess.run(["git", "clone", "-q", str(repo), str(clone)], check=True)
         base = snapshot(clone)
@@ -133,6 +139,10 @@ def main():
               f"${data.get('cost') or 0:.3f} {data.get('turns')}t {data.get('seconds')}s")
     print(f"contract: {sum(x[2]['pass'] for x in rows)}/{len(rows)} pass")
     print(f"model={args.model} cases={case_hash} repo={repo} cost=${cost:.2f}")
+    try:
+        work_root.rmdir()  # only if empty
+    except OSError:
+        pass
     return 0
 
 
