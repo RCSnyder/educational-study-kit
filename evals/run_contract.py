@@ -22,7 +22,9 @@ sys.path.insert(0, str(HERE))
 from run_routing import assistant_texts, run_claude  # noqa: E402
 
 CASES = HERE / "contract.json"
-STATUS_WORDS = ["sourced fact", "consensus", "contested", "simplification", "speculative", "unknown"]
+# The contract's own labels, including "unsourced synthesis", "tentative", and "needs verification".
+STATUS_WORDS = ["sourced fact", "consensus", "contested", "simplification", "speculative", "unknown",
+                "unsourced synthesis", "tentative", "needs verification"]
 
 
 def tool_calls(events):

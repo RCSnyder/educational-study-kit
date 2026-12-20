@@ -195,6 +195,12 @@ def main():
         sub = [x for x in rows if x["kind"] == kind]
         if sub:
             print(f"{kind}: {sum(x['pass'] for x in sub)}/{len(sub)} pass")
+    sub = [x for x in rows if x["kind"] == "routing"]
+    if sub:
+        # Post-hoc metric, reported beside the strict one: the first command named in the
+        # next-move section is the recommendation; later ones are usually comparisons.
+        print(f"routing, recommended command in accept: {sum(bool(x.get('routed')) for x in sub)}/{len(sub)}; "
+              f"named one command only: {sum(bool(x.get('single')) for x in sub)}/{len(sub)}")
     print(f"model={args.model} cases={case_hash} repo={repo} cost=${total_cost:.2f}")
     if out_dir:
         (out_dir / "summary.json").write_text(json.dumps(

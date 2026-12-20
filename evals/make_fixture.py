@@ -31,7 +31,42 @@ opened: 2026-12-01
 - Reinforcement learning.
 - Hardware and systems work.
 """,
-    "raw/attention-is-all-you-need.md": "# Attention Is All You Need (markdown conversion)\n\nAbstract: The dominant sequence transduction models are based on recurrent or convolutional networks...\n",
+    # Test fixture: a short structured summary written for this eval, not the paper's text.
+    # It needs real sections, because a stub source is correctly refused by es-ingest.
+    "raw/attention-is-all-you-need.md": """# Attention Is All You Need (Vaswani et al., 2017) - structured notes
+
+Fixture source for the kit's evals: a summary written for testing, not the paper's text.
+
+## 1. Claim
+
+The Transformer replaces recurrence and convolution in sequence transduction with attention alone,
+which allows more parallel training.
+
+## 2. Scaled dot-product attention
+
+Attention(Q, K, V) = softmax(Q K^T / sqrt(d_k)) V.
+Dividing by sqrt(d_k) keeps the dot products from growing with dimension, which would push the
+softmax into regions with very small gradients.
+
+## 3. Multi-head attention
+
+The model runs h = 8 attention heads in parallel on learned projections of Q, K and V, then
+concatenates them, so different heads can attend to different positions and representation subspaces.
+
+## 4. Positional encoding
+
+With no recurrence, order is injected by adding sinusoidal positional encodings to the input embeddings.
+
+## 5. Reported results
+
+28.4 BLEU on WMT 2014 English-German and 41.8 BLEU on WMT 2014 English-French, at a fraction of
+the training cost of the previous best models.
+
+## 6. Limits stated
+
+Self-attention cost grows quadratically with sequence length; restricting attention to a
+neighbourhood is suggested for very long sequences.
+""",
     "wiki/concept/batch-normalization.md": """---
 type: concept
 tier: 1
