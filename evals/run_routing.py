@@ -29,10 +29,10 @@ ROUTING_TOOLS = ["Read", "Glob", "Grep", "Skill", "Bash(git:*)", "Bash(ls:*)"]
 
 
 def run_claude(repo, prompt, model, budget, timeout, tools=None, resume=None, persist=False,
-               permission_mode=None):
+               permission_mode=None, plugin_dir="."):
     cmd = [
         "claude", "-p", prompt,
-        "--plugin-dir", ".",
+        "--plugin-dir", str(plugin_dir),
         "--setting-sources", "project,local",
         "--model", model,
         "--max-budget-usd", str(budget),

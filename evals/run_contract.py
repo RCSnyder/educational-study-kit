@@ -80,6 +80,8 @@ def main():
     ap.add_argument("--workers", type=int, default=2)
     ap.add_argument("--timeout", type=int, default=1200)
     ap.add_argument("--out", default=None)
+    ap.add_argument("--plugin-dir", default="", help="load the plugin from here (default: --repo), not the clone")
+    ap.add_argument("--only", default="", help="comma-separated case id prefixes")
     ap.add_argument("--workdir", default="~/es-eval-runs", help="where fresh vault clones go")
     args = ap.parse_args()
 
@@ -108,11 +110,11 @@ def main():
         subprocess.run(["git", "clone", "-q", str(repo), str(clone)], check=True)
         base = snapshot(clone)
         out = run_claude(clone, case["prompt"], args.model, args.budget, args.timeout, tools=tools,
-                         persist=bool(case.get("followup")), permission_mode="acceptEdits")
+                         persist=bool(case.get("followup")), permission_mode="acceptEdits", plugin_dir=args.plugin_dir or repo)
         if case.get("followup") and not out["timeout"] and out.get("session_id"):
             # The skill pauses for the user by design; play the user's approval.
             more = run_claude(clone, case["followup"], args.model, args.budget, args.timeout,
-                              tools=tools, resume=out["session_id"], permission_mode="acceptEdits")
+                              tools=tools, resume=out["session_id"], permission_mode="acceptEdits", plugin_dir=args.plugin_dir or repo)
             out = {**more, "events": out["events"] + more["events"],
                    "cost": (out["cost"] or 0) + (more["cost"] or 0),
                    "seconds": out["seconds"] + more["seconds"]}
@@ -125,7 +127,9 @@ def main():
         shutil.rmtree(tmp, ignore_errors=True)
         return case, r, data, sc
 
-    jobs = [(c, r) for c in spec["cases"] for r in range(args.runs)]
+    only = [s for s in args.only.split(",") if s]
+    jobs = [(c, r) for c in spec["cases"] for r in range(args.runs)
+            if not only or any(c["id"].startswith(o) for o in only)]
     rows, cost = [], 0.0
     with cf.ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
         for fut in cf.as_completed([pool.submit(work, j) for j in jobs]):
