@@ -1,6 +1,6 @@
-# Educational Study GHCP Harness Flows
+# Educational Study Kit Flows
 
-Educational Study GHCP Harness uses artifact-gated learning flows. The machine produces maps, source packs, drills, and reviews; the human reviews and demonstrates competence before advancing.
+Educational Study Kit uses artifact-gated learning flows. The machine produces maps, source packs, drills, and reviews; the human reviews and demonstrates competence before advancing.
 
 ## Core loop
 
@@ -106,7 +106,7 @@ Gate:
 
 ## Better than a plain prompt pack
 
-Educational Study GHCP Harness adds:
+Educational Study Kit adds:
 
 1. Short product namespace: `/es-*`.
 2. Buddy router: `/es-buddy`.

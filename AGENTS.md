@@ -1,8 +1,8 @@
 # Agent Notes
 
-This repository is a VS Code / GitHub Copilot prompt pack for academic navigation.
+This repository is a model-agnostic skill kit for academic navigation, Claude Code first. Each `/es-*` command is an Agent Skill in `skills/<name>/SKILL.md`; Claude Code, Codex, VS Code, and Copilot CLI load them from the plugin manifests. Repo-wide behavior rules are in `docs/assistant-contract.md`; rules for editing notes and wiki pages are in `docs/note-editing.md`. Read both before acting.
 
-Product name: Educational Study GHCP Harness (ES)
+Product name: Educational Study Kit (ES)
 Product command prefix: `/es-*`
 Concierge command: `/es-buddy`
 
@@ -21,7 +21,7 @@ Do not optimize for impressive summaries. Optimize for demonstrated competence.
 
 ## Three faces: Atlas, Dojo, Forge
 
-Educational Study GHCP Harness operates as one substrate with three diagnostic faces (full design in `docs/three-faces.md`):
+Educational Study Kit operates as one substrate with three diagnostic faces (full design in `docs/three-faces.md`):
 
 - **Atlas** — _map_. Mode: wander. Orientation work. Light commits, no branches required. Commands: `/es-domain`, `/es-atlas`, `/es-substrate`, `/es-frontier-cones`, `/es-anti-rabbithole`, `/es-goodenough`, `/es-prereqs`.
 - **Dojo** — _train_. Mode: study. Competence work. Real commits with provenance; gap ledger (`notes/gap-ledger.md`) tracks weaknesses across sessions; audits gate promotion to `grounded`. Commands: `/es-problem`, `/es-solve`, `/es-drill`, `/es-worked`, `/es-transfer`, `/es-iwrong`, `/es-explain-back`, `/es-calibrate`, `/es-reach`. The Gowers loop is `/es-reach`: it reads the gap ledger and proposes the smallest drill + hardest reachable problem.
@@ -74,7 +74,7 @@ Wiki pages use `[[wikilinks]]`, YAML frontmatter (Dataview-queryable), and `^[ra
 
 ## Scholarly extensions
 
-Atop the substrate, Educational Study GHCP Harness carries layers for serious academic work. Index: `docs/scholarly-extensions.md`.
+Atop the substrate, Educational Study Kit carries layers for serious academic work. Index: `docs/scholarly-extensions.md`.
 
 - **Bibliography:** `wiki/bib/<key>.md` (BibTeX/CSL-JSON). Commands: `/es-cite`, `/es-export`. Template: `templates/citation.md`.
 - **Canonical query:** `notes/<slug>-query.md`. Pinned by `/es-goal` and re-read every step.

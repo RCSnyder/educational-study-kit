@@ -1,11 +1,11 @@
 # Wiki Integration: Atlas + Compounding Substrate
 
-This doc ties Educational Study GHCP Harness (ES) to two adjacent patterns:
+This doc ties Educational Study Kit (ES) to two adjacent patterns:
 
 - **Karpathy's LLM-Wiki** — a three-layer pattern (`raw/` sources → `wiki/` LLM-maintained markdown → schema file) where the LLM does the bookkeeping and the human does the curation. Source: <https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f> (Tier 4 — gist; treat as design pattern, not authority).
 - **hyperresearch** — a deep-research harness with a persistent SQLite-indexed markdown vault, patch-never-regenerate discipline, canonical-query-as-gospel, provenance breadcrumbs, and adversarial pre-commit critics. Source: <https://github.com/jordan-gibbs/hyperresearch> (Tier 4 — README; design pattern only).
 
-Educational Study GHCP Harness already implements the **navigation** half of the philosophy (commands, flows, source tiers, claim ledger, reasoning primitives). What was missing is the **substrate** half: a persistent, inspectable, compounding artifact that survives across sessions. This doc specifies that layer without expanding the command surface beyond what is necessary.
+Educational Study Kit already implements the **navigation** half of the philosophy (commands, flows, source tiers, claim ledger, reasoning primitives). What was missing is the **substrate** half: a persistent, inspectable, compounding artifact that survives across sessions. This doc specifies that layer without expanding the command surface beyond what is necessary.
 
 ---
 
@@ -21,7 +21,7 @@ Rules (non-negotiable):
 
 - The LLM **never edits `raw/`**.
 - The LLM **owns `wiki/`** but every claim must link back to a source in `raw/` or to a Tier 1–3 external citation.
-- The schema lives in `AGENTS.md`, `.github/copilot-instructions.md`, and `docs/`. The LLM reads these every session.
+- The schema lives in `AGENTS.md`, `docs/assistant-contract.md`, and `docs/`. The LLM reads these every session.
 
 The existing top-level dirs (`notes/`, `maps/`, `papers/`, `problems/`) keep their roles. `wiki/` is the _cross-cutting_ layer where entities and concepts that recur across topics get one canonical page (think: a page for "quasinormal modes" referenced from a Survey artifact, a Ground artifact, and a Practice artifact).
 

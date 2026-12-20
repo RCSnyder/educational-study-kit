@@ -46,7 +46,7 @@ Three principles guide which extensions made the cut:
 
 1. [academic-apis.md](academic-apis.md) — the source plumbing layer
 2. [field-layers.md](field-layers.md) — discipline-specific scaffolding
-3. Individual command prompts under [.github/prompts/](../.github/prompts/) — surgical entry points
+3. Individual command prompts under [skills/](../skills/) — surgical entry points
 
 ## The compounding loop
 

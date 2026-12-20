@@ -1,5 +1,5 @@
 {
-  // Educational Study GHCP Harness — workspace-scoped Copilot isolation.
+  // Educational Study Kit — workspace-scoped Copilot isolation.
   // Goal: only customizations defined IN THIS REPO influence the agent.
   // User-profile prompts/instructions and ~/.claude/CLAUDE.md are suppressed.
   // Canonical reference: https://code.visualstudio.com/docs/copilot/customization/custom-instructions
@@ -12,12 +12,7 @@
     "~/.claude/rules": false
   },
 
-  // Allow only the workspace .github/prompts folder for *.prompt.md.
-  "chat.promptFilesLocations": {
-    ".github/prompts": true
-  },
-
-  // Keep .github/copilot-instructions.md active (the ES harness contract).
+  // Keep docs/assistant-contract.md active (the ES harness contract).
   "github.copilot.chat.codeGeneration.useInstructionFiles": true,
 
   // Keep workspace AGENTS.md active.

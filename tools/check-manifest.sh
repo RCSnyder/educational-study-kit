@@ -2,7 +2,7 @@
 # tools/check-manifest.sh
 #
 # Drift check: verify that manifest.json's canonical_commands and
-# product_aliases lists agree with the actual files under .github/prompts/.
+# product_aliases lists agree with the actual files under skills/.
 #
 # Exits non-zero if any drift is found. Intended to be run pre-commit
 # or in CI. No arguments.
@@ -16,7 +16,7 @@ REPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
 cd "$REPO_ROOT"
 
 MANIFEST="manifest.json"
-PROMPTS_DIR=".github/prompts"
+PROMPTS_DIR="skills"
 
 if [[ ! -f "$MANIFEST" ]]; then
   echo "ERROR: $MANIFEST not found at repo root" >&2
@@ -33,7 +33,7 @@ fi
 extract_field() {
   local field="$1"
   if command -v jq >/dev/null 2>&1; then
-    jq -r ".${field}[]" "$MANIFEST"
+    jq -r "(.${field} // [])[]" "$MANIFEST" | tr -d "\r"
   else
     # crude fallback: print lines between "<field>": [ and the next ]
     awk -v f="\"${field}\"" '
@@ -49,15 +49,15 @@ extract_field() {
 }
 
 # Files actually present
-present_canonical=$(ls "$PROMPTS_DIR"/*.prompt.md 2>/dev/null \
+present_canonical=$(ls -d "$PROMPTS_DIR"/*/ 2>/dev/null \
   | xargs -n1 basename \
-  | sed 's/\.prompt\.md$//' \
+  | sed "s#/\$##" \
   | grep -v '^ra-' \
   | sort -u)
 
-present_aliases=$(ls "$PROMPTS_DIR"/es-*.prompt.md 2>/dev/null \
+present_aliases=$(ls -d "$PROMPTS_DIR"/es-*/ 2>/dev/null \
   | xargs -n1 basename \
-  | sed 's/\.prompt\.md$//' \
+  | sed "s#/\$##" \
   | sort -u)
 
 # Manifest-declared

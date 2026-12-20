@@ -1,0 +1,9 @@
+{
+  "name": "educational-study-kit",
+  "description": "Source-grounded study skills for AI agents.",
+  "owner": { "name": "R. Cooper Snyder" },
+  "metadata": { "version": "2.0.0" },
+  "plugins": [
+    { "name": "educational-study-kit", "description": "Problem-first study of any rigorous domain: 73 skills that turn markdown and git into a source-grounded, audited learning loop.", "version": "2.0.0", "source": "./" }
+  ]
+}

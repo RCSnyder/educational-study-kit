@@ -1,6 +1,6 @@
-# educational-study-ghcp-harness
+# educational-study-kit
 
-**For accelerated, problem-first study of any rigorous domain — get to real understanding fast, without fooling yourself that you have it.** A prompt pack for VS Code + GitHub Copilot that lets you name the problem you actually want to solve, then navigate the academic terrain around it with discipline: enough depth to be competent, no more than your goal requires, with an audit trail that catches you when fluent AI prose tries to pass for understanding.
+**For accelerated, problem-first study of any rigorous domain — get to real understanding fast, without fooling yourself that you have it.** A model-agnostic skill kit (Claude Code first; also Codex, VS Code, and Copilot CLI) that lets you name the problem you actually want to solve, then navigate the academic terrain around it with discipline: enough depth to be competent, no more than your goal requires, with an audit trail that catches you when fluent AI prose tries to pass for understanding.
 
 It is **markdown plus git plus slash commands**. No server, no database, no install beyond cloning. Everything the system knows lives in files in this folder; the audit trail is your `git log`.
 
@@ -33,7 +33,7 @@ You pin a verbatim study goal — _the problem you actually want to solve_, with
 
 ## Table of contents
 
-- [educational-study-ghcp-harness](#educational-study-ghcp-harness)
+- [educational-study-kit](#educational-study-kit)
   - [Who this is for](#who-this-is-for)
   - [What it does, in one paragraph](#what-it-does-in-one-paragraph)
   - [Table of contents](#table-of-contents)
@@ -117,7 +117,7 @@ Full rationale: [`docs/research-atlas-philosophy.md`](docs/research-atlas-philos
 
 ## Three faces: Atlas, Dojo, Forge
 
-Educational Study GHCP Harness is one substrate (a markdown vault tracked in git) with three operational faces. The faces are diagnostic categories, not separate tools — every command belongs to one face, and `/es-buddy` infers which face you are in from current repo state and routes you accordingly.
+Educational Study Kit is one substrate (a markdown vault tracked in git) with three operational faces. The faces are diagnostic categories, not separate tools — every command belongs to one face, and `/es-buddy` infers which face you are in from current repo state and routes you accordingly.
 
 - **Atlas** — _map_. Mode: wander. For orientation. Light commits, no branches. Commands like `/es-domain`, `/es-atlas`, `/es-substrate`, `/es-frontier-cones`, `/es-anti-rabbithole`, `/es-goodenough`. Fights _learning-shaped entertainment_ and infinite-prerequisite loops.
 - **Dojo** — _train_. Mode: study. For competence-building. Real commits with provenance, gap ledger, audits before promoting pages. Commands like `/es-problem`, `/es-solve`, `/es-drill`, `/es-worked`, `/es-transfer`, `/es-iwrong`, `/es-explain-back`, `/es-calibrate`, and the compounding loop `/es-reach`. Fights passive fluency.
@@ -127,7 +127,7 @@ The **buddy diagnoses which face you need and routes you there.** Run `/es-buddy
 
 ## What this actually does
 
-You pin a study goal or research question. The system gives Copilot a structured set of behaviors that:
+You pin a study goal or research question. The system gives your agent a structured set of behaviors that:
 
 1. **Map the terrain at three scales** — continent (the field), mountain ranges (subfields and traditions), trailheads (concrete entry points where you can do real work).
 2. **Force source separation** between what is sourced fact, expert consensus, contested interpretation, pedagogical simplification, speculative synthesis, and unknown / needs verification (see [Source tiers](#source-tiers)).
@@ -151,8 +151,7 @@ Be specific so you do not pick the wrong tool:
 
 ## Requirements
 
-- VS Code (recent — 1.90+ recommended).
-- GitHub Copilot extension with Copilot Chat enabled, on a plan that supports custom prompts.
+- An agent that loads [Agent Skills](https://agentskills.io/specification): Claude Code (recommended), Codex, VS Code with Copilot, or Copilot CLI.
 - Git installed locally. The system uses git as its state and history layer; see [Git as the state machine](#git-as-the-state-machine).
 - [Git LFS](https://git-lfs.com/) installed locally if you intend to drop PDFs, scans, audio, video, or datasets into `raw/`. The repo's `.gitattributes` already routes those file types through LFS so binaries do not bloat git history; markdown, JSON, YAML, and BibTeX stay in regular git so diff and grep keep working.
 - Optional but recommended: Obsidian, for graph view and Dataview queries over the same files.
@@ -163,24 +162,25 @@ No package installs. No language runtime. No daemon.
 
 ```bash
 git lfs install                                    # one-time, per machine
-git clone <this-repo> educational-study-ghcp-harness
-cd educational-study-ghcp-harness
-code .
+git clone <this-repo> educational-study-kit
+cd educational-study-kit
+claude
 ```
 
 If you skipped `git lfs install` and later add a PDF to `raw/`, run it then and re-add the file. LFS is only needed for binaries; the harness itself ships pure markdown and JSON.
 
-In VS Code:
+In Claude Code:
 
-1. Open Copilot Chat (sidebar or `Ctrl+Alt+I`).
-2. Confirm Copilot Chat sees the workspace prompts: type `/` and you should see entries beginning with `es-` (e.g. `/es-buddy`, `/es-domain`, `/es-ingest`).
-3. If you do not see them, confirm `.github/prompts/*.prompt.md` and `.github/copilot-instructions.md` are recognized — these are loaded by Copilot Chat automatically when present in a workspace.
+1. Trust the folder when asked. `.claude/settings.json` registers this repo as a local plugin marketplace and enables the `educational-study-kit` plugin.
+2. Type `/es-buddy`. If it does not appear, run `/plugin marketplace add ./` then `/plugin install educational-study-kit@educational-study-kit`.
+
+Other agents: install the repo as a plugin (`plugin.json` follows Agent Plugins 1.0), or copy `skills/` to the client's skills folder (`.agents/skills/` for Codex). Every client reads `AGENTS.md`.
 
 Optional first commit if this is a fresh clone you intend to use as your own vault:
 
 ```bash
 git add -A
-git commit -m "chore(bootstrap): initialize educational-study-ghcp-harness vault"
+git commit -m "chore(bootstrap): initialize educational-study-kit vault"
 ```
 
 You can now use the system. There is nothing else to install.
@@ -233,7 +233,7 @@ Here is the smallest useful loop. Do this once end-to-end before customizing.
 
 ### 1. Pin a goal verbatim
 
-Open Copilot Chat. Type:
+Open your agent (for example, run `claude`). Type:
 
 ```bash
 /es-goal I want to understand the Laplace equation well enough to solve standard boundary-value problems in 2D and 3D for a CS-background reader.
@@ -388,7 +388,7 @@ This is the design choice that keeps everything else honest.
 - **Reversal is `git revert`.** Promoted a page too early? Demoted the wrong dependency? Roll it back like any other code change. **History is never rewritten** — no `git reset --hard`, no `git push --force`, no `git rebase`. Failed experiments stay in the log so future sessions don't repeat them.
 - **Branches are study lines.** A speculative deep-dive into a contested topic can live on a branch and merge in only after `/es-audit` passes on `main`.
 - **`git blame wiki/concept/<page>.md`** tells you which command introduced each line, when, and why — provided you follow the commit convention below.
-- **Context recovery is explicit.** When an agent resumes work, it runs `git log --oneline -20`, reads `wiki/log.md`, scans `wiki/index.md`, and only then proceeds. This is documented in [AGENTS.md](AGENTS.md) and [.github/copilot-instructions.md](.github/copilot-instructions.md).
+- **Context recovery is explicit.** When an agent resumes work, it runs `git log --oneline -20`, reads `wiki/log.md`, scans `wiki/index.md`, and only then proceeds. This is documented in [AGENTS.md](AGENTS.md) and [docs/assistant-contract.md](docs/assistant-contract.md).
 
 The agent is instructed to:
 
@@ -467,15 +467,14 @@ The repo is Obsidian-compatible without conversion:
 Recommended Obsidian plugins, none of which the system depends on:
 
 - **Dataview** — query frontmatter (`provenance-score`, `status`, `tier`).
-- **Spaced Repetition** — handles flashcards and recall scheduling. The Educational Study GHCP Harness deliberately does not implement spaced recall internally.
+- **Spaced Repetition** — handles flashcards and recall scheduling. The Educational Study Kit deliberately does not implement spaced recall internally.
 - **Templater** — drop-in support for the templates under `templates/`.
 
 ## Folder map
 
 ```text
 .github/
-  copilot-instructions.md        Repo-wide rules the agent loads automatically.
-  prompts/                       ~70 *.prompt.md files; one per slash command.
+  (moved) skills/<name>/SKILL.md  One Agent Skill per slash command; rules now in docs/assistant-contract.md.
 docs/
   research-atlas-philosophy.md   Why this exists.
   source-discipline.md           Source tiers (Tier 0–5) and citation rules.
@@ -515,7 +514,7 @@ The following were explicitly considered and excluded so the system stays usable
 
 - **Spaced recall.** Use the Obsidian Spaced Repetition plugin or Anki externally. The vault is the deck.
 - **Embedding / vector index.** No pgvector, no FAISS. Navigation is by `[[wikilinks]]` and `depends-on:` frontmatter — readable, editable, auditable.
-- **PDF / OCR runtime.** A `.prompt.md` cannot run binaries. Convert PDFs to markdown yourself (Marker, Nougat, Mathpix) and drop the markdown into `raw/`.
+- **PDF / OCR runtime.** A skill cannot run binaries. Convert PDFs to markdown yourself (Marker, Nougat, Mathpix) and drop the markdown into `raw/`.
 - **Multi-agent debate runtime.** Replaced by `/es-falsify` + `/es-steelman` + `/es-contradiction` artifacts, which the user reads and judges.
 - **Bayesian curriculum routing.** Mastery models require state and reliable signal extraction. The user picks the next command; `/es-stats` and `/es-next` give honest hints.
 - **Sigma-Guard / blocking validators.** Lint reports, never blocks. The user is the guard.
@@ -524,8 +523,8 @@ If you later want any of these, build them in a separate runtime repo that _cons
 
 ## Troubleshooting
 
-**`/es-*` commands do not appear in Copilot Chat.**
-Confirm the workspace is open at the repo root, not a parent. Confirm the Copilot Chat extension version supports `.prompt.md` workspace prompts. Reload the window.
+**`/es-*` commands do not appear.**
+Confirm the workspace is open at the repo root, not a parent. Confirm the plugin is enabled (`/plugin` in Claude Code). Reload the window.
 
 **The agent keeps wholesale-rewriting a `grounded` page.**
 Tell it to re-read `AGENTS.md` and the page's frontmatter. The patch-never-regenerate rule is enforced by instruction, not by code; if the agent ignores it, point at the rule explicitly.
@@ -545,7 +544,7 @@ This is the most common failure. Open `wiki/index.md` in a tab and reference it 
 ## Further reading
 
 - [AGENTS.md](AGENTS.md) — the contract.
-- [.github/copilot-instructions.md](.github/copilot-instructions.md) — auto-loaded rules including the commit / state-management discipline.
+- [docs/assistant-contract.md](docs/assistant-contract.md) — auto-loaded rules including the commit / state-management discipline.
 - [docs/research-atlas-philosophy.md](docs/research-atlas-philosophy.md) — long-form rationale.
 - [docs/source-discipline.md](docs/source-discipline.md) — what counts as evidence.
 - [docs/wiki-integration.md](docs/wiki-integration.md) — the wiki substrate spec.

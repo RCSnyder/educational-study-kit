@@ -1,6 +1,6 @@
-# Three Faces of Educational Study GHCP Harness
+# Three Faces of Educational Study Kit
 
-Educational Study GHCP Harness is a single substrate (a markdown vault tracked in git) with three operational faces. The faces are **diagnostic categories**, not separate tools. Every command belongs to one face, and the buddy infers which face you are operating in from current repo state.
+Educational Study Kit is a single substrate (a markdown vault tracked in git) with three operational faces. The faces are **diagnostic categories**, not separate tools. Every command belongs to one face, and the buddy infers which face you are operating in from current repo state.
 
 ## Atlas — _map_
 

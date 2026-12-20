@@ -23,7 +23,7 @@ This pack borrows useful product patterns from nWave-style agent workflows but a
 
 ## Product position
 
-Educational Study GHCP Harness is not a coding delivery workflow. It is a source-grounded academic navigation workflow:
+Educational Study Kit is not a coding delivery workflow. It is a source-grounded academic navigation workflow:
 
 ```text
 continent -> mountain ranges -> trailheads -> core -> drills -> audit -> next move

@@ -1,4 +1,4 @@
-# Educational Study GHCP Harness Philosophy
+# Educational Study Kit Philosophy
 
 ## A source-grounded, adversarial, problem-centered atlas engine for real learning
 
@@ -1060,14 +1060,14 @@ Map → Ground → Core → Practice → Audit → Advance
 
 ---
 
-## 26. Product Philosophy: Educational Study GHCP Harness
+## 26. Product Philosophy: Educational Study Kit
 
 As a product, the system should feel like a disciplined academic copilot.
 
 Possible product identity:
 
 ```text
-ES = Educational Study GHCP Harness
+ES = Educational Study Kit
 ES Buddy = the concierge that helps choose the next command
 ```
 

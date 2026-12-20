@@ -1,6 +1,6 @@
-# Educational Study GHCP Harness Command Catalog
+# Educational Study Kit Command Catalog
 
-Product prefix: `es` = Educational Study GHCP Harness. Use `/es-buddy` when unsure.
+Product prefix: `es` = Educational Study Kit. Use `/es-buddy` when unsure.
 
 | Category                 |          Canonical |         Product alias |
 | ------------------------ | -----------------: | --------------------: |
